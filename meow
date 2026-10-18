@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>100 причин, почему я тебя люблю</title>
+<style>
+:root{--bg:#fff5f6;--card:#fff;--ink:#3b2a2e;--soft:#9a7b82;--accent:#e8566d;--track:#f6d5da;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#1d1416;--card:#2a1d20;--ink:#f6e6e9;--soft:#b99aa1;--accent:#ff7a8f;--track:#4a2f35}}
+:root[data-theme="dark"]{--bg:#1d1416;--card:#2a1d20;--ink:#f6e6e9;--soft:#b99aa1;--accent:#ff7a8f;--track:#4a2f35}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Georgia,"Times New Roman",serif;display:flex;align-items:center;justify-content:center;padding:20px}
+.wrap{width:100%;max-width:420px;text-align:center}
+h1{font-size:22px;font-weight:normal;margin:0 0 6px}
+.sub{color:var(--soft);font-size:14px;margin-bottom:22px}
+.card{background:var(--card);border-radius:24px;padding:36px 24px;min-height:240px;display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 8px 30px rgba(232,86,109,.15);cursor:pointer;user-select:none;transition:opacity .25s,transform .25s}
+.card.out{opacity:0;transform:translateY(8px)}
+.num{color:var(--accent);font-size:44px;line-height:1;margin-bottom:16px}
+.txt{font-size:21px;line-height:1.45}
+.heart{font-size:64px;color:var(--accent);animation:b 1.4s infinite}
+@keyframes b{50%{transform:scale(1.15)}}
+.bar{height:6px;background:var(--track);border-radius:3px;margin:22px 0 16px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.btns{display:flex;gap:10px;justify-content:center}
+button{font:inherit;font-size:15px;border:0;border-radius:999px;padding:12px 18px;background:var(--card);color:var(--ink);box-shadow:0 2px 8px rgba(0,0,0,.08);cursor:pointer}
+button.main{background:var(--accent);color:#fff}
+.hint{color:var(--soft);font-size:12px;margin-top:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>100 причин, почему я тебя люблю</h1>
+  <div class="sub">Для тебя, любимая Алечка ❤</div>
+  <div class="card" id="card"></div>
+  <div class="bar"><i id="bar"></i></div>
+  <div class="btns">
+    <button id="prev">← Назад</button>
+    <button id="rnd">Случайная</button>
+    <button class="main" id="next">Дальше →</button>
+  </div>
+  <div class="hint">Нажимай на карточку, чтобы листать</div>
+</div>
+<script>
+var R=[
+"Потому что рядом с тобой мне спокойно.",
+"Твоя улыбка поднимает мне настроение с первой секунды.",
+"Ты умеешь слушать, даже когда я несу чушь.",
+"С тобой обычный вечер превращается в праздник.",
+"Твой смех — мой любимый звук.",
+"Ты веришь в меня, когда я сам сомневаюсь.",
+"Ты настоящая, без масок и притворства.",
+"Ты заботишься о людях вокруг.",
+"Мне нравится, как ты смеёшься, когда тебе по-настоящему весело.",
+"С тобой можно молчать и не чувствовать неловкости.",
+"Твои объятия лечат любой плохой день.",
+"Ты делаешь меня лучше.",
+"Мне нравится смотреть на тебя, когда ты увлечена чем-то.",
+"Ты находишь красоту в мелочах.",
+"С тобой я могу быть собой.",
+"Твой голос — лучшая часть моего дня.",
+"Ты терпеливая, даже когда я этого не заслуживаю.",
+"Ты умеешь поддержать одним словом.",
+"Твои глаза говорят больше, чем ты думаешь.",
+"Ты делаешь мой дом уютным, просто находясь в нём.",
+"Мне нравится, что мы можем смеяться над одним и тем же.",
+"Ты смелая, хоть иногда и не замечаешь этого.",
+"Ты умная, и мне нравится с тобой разговаривать.",
+"С тобой даже ожидание в очереди — приключение.",
+"Ты помнишь важные мелочи.",
+"Ты умеешь радоваться простым вещам.",
+"Мне нравится, как ты говоришь о том, что тебе дорого.",
+"Ты добрая, и это чувствуется во всём.",
+"Ты та, кому я хочу рассказывать всё первой.",
+"Твоя рука в моей — лучшее место на свете.",
+"Ты вдохновляешь меня двигаться вперёд.",
+"С тобой я не боюсь будущего.",
+"Ты красивая, и когда стараешься, и когда нет.",
+"Мне нравится твоё утреннее настроение, даже сонное.",
+"Ты умеешь прощать.",
+"Ты не боишься быть смешной, и это очаровательно.",
+"Ты делаешь наши планы интереснее.",
+"Мне нравится строить мечты вместе с тобой.",
+"Ты умеешь удивлять.",
+"Ты заставляешь меня замечать хорошее.",
+"С тобой я чувствую себя нужным.",
+"Ты выбираешь меня, и я каждый день за это благодарен.",
+"Мне нравятся наши глупые шутки, понятные только нам.",
+"Ты упрямая, и это тоже мило.",
+"Ты умеешь быть рядом, когда трудно.",
+"Ты делаешь любую поездку лучше.",
+"Потому что ты милая кудряшка.",
+"Ты заботишься обо мне так, что я улыбаюсь.",
+"Ты честная со мной.",
+"С тобой легко и интересно одновременно.",
+"Твои привычки, которые ты считаешь странными, мне нравятся больше всего.",
+"Ты умеешь говорить «давай попробуем».",
+"Ты видишь во мне больше, чем я сам.",
+"Ты умеешь поднять настроение без слов.",
+"Мне нравится засыпать рядом с тобой.",
+"Потому что мы с тобой котики.",
+"Ты умеешь мечтать, и это заразительно.",
+"Ты сильнее, чем думаешь.",
+"Мне нравится твоя нежность.",
+"Ты интересная, и с тобой не бывает скучно.",
+"Ты умеешь радоваться за других.",
+"С тобой я хочу быть лучшей версией себя.",
+"Ты вносишь в мою жизнь свет.",
+"Мне нравится наша близость, не только телесная.",
+"Ты замечаешь, когда мне плохо.",
+"Ты умеешь быть и серьёзной, и дурашливой.",
+"Мне нравится слушать твои истории.",
+"Ты дорожишь тем, что у нас есть.",
+"Ты делаешь меня смелее.",
+"Ты любишь так, что это чувствуется.",
+"С тобой я стал спокойнее.",
+"Мне нравится, как ты споришь, а потом смеёшься.",
+"Ты умеешь устроить маленький праздник из ничего.",
+"Ты стала для меня домом.",
+"Мне нравится, как мы вместе справляемся с трудностями.",
+"Ты умеешь создавать тёплую атмосферу.",
+"Ты вдохновляешь меня своей настойчивостью.",
+"Мне нравится планировать с тобой, даже самые маленькие вещи.",
+"Ты умеешь сказать «я рядом».",
+"У тебя доброе сердце.",
+"Ты делаешь меня счастливее, чем я думал, что возможно.",
+"Мне нравится держать тебя за руку на улице.",
+"Ты умеешь ценить моменты.",
+"Ты любишь меня таким, какой я есть.",
+"Мне нравится твоя искренность.",
+"Ты та, с кем хочется делиться новостями.",
+"Ты делаешь время рядом с тобой особенным.",
+"Мне нравится, как ты смотришь на меня.",
+"Ты умеешь поддержать и мечты, и глупые идеи.",
+"С тобой я чувствую, что всё получится.",
+"Потому что ты самая милая и любимая.",
+"Мне нравится наше «мы».",
+"Ты — моя любимая собеседница.",
+"Ты умеешь просто быть рядом, и этого достаточно.",
+"Мне нравится, что с тобой можно мечтать вслух.",
+"Ты делаешь каждый день ярче.",
+"Ты заставила меня поверить в настоящую любовь.",
+"Мне нравится представлять наше будущее.",
+"Ты — лучшее, что со мной случалось.",
+"Потому что ты — это ты.",
+"Потому что с тобой я счастлив.",
+"И потому что причин на самом деле гораздо больше, чем сто."
+];
+var S=['Отправь сердечко, если прочитала','Отправь кружок, если увидела','Отправь фоточку секретную 😉'];
+var D=R.slice(0,-1).map(function(t){return{t:t}}).concat(S.map(function(t){return{t:t,s:1}}));
+for(var k=D.length-1;k>0;k--){var j=Math.floor(Math.random()*(k+1));var x=D[k];D[k]=D[j];D[j]=x;}
+D.push({t:R[R.length-1]});
+var c=0;D.forEach(function(d){if(!d.s)d.n=++c;});
+var i=-1,card=document.getElementById('card'),bar=document.getElementById('bar');
+function intro(){card.innerHTML='<div class="heart">❤</div><div class="txt" style="margin-top:14px">Нажми, чтобы начать</div>';}
+function show(n){
+  if(n<0)n=0; if(n>D.length-1)n=D.length-1;
+  card.classList.add('out');
+  setTimeout(function(){
+    i=n;
+    card.innerHTML='<div class="num">'+(D[i].s?'❤':D[i].n)+'</div><div class="txt">'+D[i].t+'</div>';
+    bar.style.width=((i+1)/D.length*100)+'%';
+    card.classList.remove('out');
+  },220);
+}
+function next(){show(i+1);}
+card.onclick=next;
+document.getElementById('next').onclick=next;
+document.getElementById('prev').onclick=function(){show(i-1);};
+document.getElementById('rnd').onclick=function(){show(Math.floor(Math.random()*D.length));};
+intro();
+</script>
+</body>
+</html>
